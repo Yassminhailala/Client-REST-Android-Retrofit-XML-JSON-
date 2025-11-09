@@ -1,4 +1,4 @@
-package ma.projet.restclient.entities;
+package com.projet.restclient.entities;
 
 import org.simpleframework.xml.Element;
 import org.simpleframework.xml.Root;
@@ -18,34 +18,14 @@ public class Compte {
     @Element(name = "dateCreation")
     private String dateCreation;
 
-    // Constructeur par défaut
     public Compte() {}
 
-    // Constructeur avec paramètres
     public Compte(Long id, double solde, String type, String dateCreation) {
         this.id = id;
         this.solde = solde;
         this.type = type;
         this.dateCreation = dateCreation;
     }
-
-    // Setters
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setSolde(double solde) {
-        this.solde = solde;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public void setDateCreation(String dateCreation) {
-        this.dateCreation = dateCreation;
-    }
-
 
     // Getters
     @XmlElement(name = "id")
@@ -60,14 +40,15 @@ public class Compte {
     @XmlElement(name = "dateCreation")
     public String getDateCreation() { return dateCreation; }
 
-    // Méthode toString pour le débogage
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setSolde(double solde) { this.solde = solde; }
+    public void setType(String type) { this.type = type; }
+    public void setDateCreation(String dateCreation) { this.dateCreation = dateCreation; }
+
     @Override
     public String toString() {
-        return "Compte{" +
-                "id=" + id +
-                ", solde=" + solde +
-                ", type='" + type + '\'' +
-                ", dateCreation='" + dateCreation + '\'' +
-                '}';
+        return "Compte{id=" + id + ", solde=" + solde +
+                ", type='" + type + "', dateCreation='" + dateCreation + "'}";
     }
 }

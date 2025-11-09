@@ -1,70 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="24dp">
-
-    <!-- Champ de saisie pour le solde -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilSolde"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Solde"
-        app:boxBackgroundColor="#F5F5F5"
-        app:boxCornerRadiusBottomEnd="16dp"
-        app:boxCornerRadiusBottomStart="16dp"
-        app:boxCornerRadiusTopEnd="16dp"
-        app:boxCornerRadiusTopStart="16dp"
-        app:boxStrokeWidth="0dp"
-        app:layout_constraintTop_toTopOf="parent">
+        android:padding="20dp">
+
+    <!-- Saisie du montant -->
+    <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputLayoutAmount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Montant"
+            app:boxBackgroundColor="@color/input_background"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeWidth="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etSolde"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="numberDecimal"
-            android:padding="16dp" />
+                android:id="@+id/editTextAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal|numberSigned"
+                android:padding="14dp" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Carte contenant le groupe de boutons radio -->
+    <!-- Sélection du type de compte -->
     <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        app:cardBackgroundColor="#F5F5F5"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:layout_constraintTop_toBottomOf="@id/tilSolde">
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/card_background"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/inputLayoutAmount">
 
         <RadioGroup
-            android:id="@+id/typeGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="8dp">
-
-            <!-- Bouton radio pour le type COURANT -->
-            <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioCourant"
+                android:id="@+id/accountTypeGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checked="true"
-                android:padding="12dp"
-                android:text="COURANT"
-                android:textSize="16sp"
-                app:buttonTint="@color/design_default_color_primary" />
+                android:orientation="vertical"
+                android:padding="6dp">
 
-            <!-- Bouton radio pour le type EPARGNE -->
+            <!-- Option compte courant -->
             <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioEpargne"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="12dp"
-                android:text="EPARGNE"
-                android:textSize="16sp"
-                app:buttonTint="@color/design_default_color_primary" />
+                    android:id="@+id/radioCurrentAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:padding="10dp"
+                    android:text="Compte Courant"
+                    android:textSize="15sp"
+                    app:buttonTint="@color/primary_color" />
+
+            <!-- Option compte épargne -->
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                    android:id="@+id/radioSavingsAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp"
+                    android:text="Compte Épargne"
+                    android:textSize="15sp"
+                    app:buttonTint="@color/primary_color" />
         </RadioGroup>
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>

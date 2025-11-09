@@ -1,9 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Restclient" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
+    <!-- Thème de base de l'application. -->
+    <style name="Base.Theme.BankClient" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Personnalisez votre thème clair ici. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.Restclient" parent="Base.Theme.Restclient" />
+    <style name="Theme.BankClient" parent="Base.Theme.BankClient" />
 </resources>

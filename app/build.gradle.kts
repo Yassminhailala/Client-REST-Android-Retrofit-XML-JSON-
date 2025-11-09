@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "ma.projet.restclient"
+    namespace = "com.projet.restclient"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "ma.projet.restclient"
+        applicationId = "com.projet.restclient"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -41,9 +41,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("org.simpleframework:simple-xml:2.7.1")
-    implementation("com.squareup.retrofit2:converter-simplexml:3.0.0")
-    implementation("com.squareup.retrofit2:converter-jaxb:3.0.0")
+    implementation("com.squareup.retrofit2:converter-simplexml:2.9.0")
+    implementation("com.squareup.retrofit2:converter-jaxb:2.9.0")
 }

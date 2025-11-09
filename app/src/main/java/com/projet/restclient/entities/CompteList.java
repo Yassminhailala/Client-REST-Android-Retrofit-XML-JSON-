@@ -1,4 +1,4 @@
-package ma.projet.restclient.entities;
+package com.projet.restclient.entities;
 
 import org.simpleframework.xml.ElementList;
 import org.simpleframework.xml.Root;
